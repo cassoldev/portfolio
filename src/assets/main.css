@@ -1,0 +1,29 @@
+@import './base.css';
+
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-weight: normal;
+}
+
+a{
+  text-decoration: none;
+  color: #3B82F6;
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(226, 100%, 70%, 0.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+  }
+
+  
+}
