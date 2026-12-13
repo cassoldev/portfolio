@@ -1,29 +1,8 @@
-# portfolio
+# Portfólio de Eduardo Cassol
 
-This template should help get you started developing with Vue 3 in Vite.
+Site estático (HTML + CSS + JS puro, sem build) em [`site/`](site). Publicado no GitHub Pages: https://cassoldev.github.io/portfolio/
 
-## Recommended IDE Setup
-
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+- `site/index.html` é a página inteira, com textos em PT e EN.
+- `site/images/` tem as imagens dos projetos, em WebP.
+- Para ver localmente, abra `site/index.html` no navegador.
+- O deploy é automático a cada push na `main` (`.github/workflows/pages.yml`).

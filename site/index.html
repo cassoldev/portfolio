@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduardo Cassol – Desenvolvedor front-end e designer UX/UI</title>
+<meta name="description" content="Portfólio de Eduardo Cassol, desenvolvedor front-end (Vue.js) e designer UX/UI no Brasil.">
+<meta property="og:title" content="Eduardo Cassol – Front-end e UX/UI">
+<meta property="og:description" content="Interfaces claras, acessíveis e bem pensadas. Projetos em Vue.js e design de produto.">
+<meta property="og:image" content="https://cassoldev.github.io/portfolio/images/koffe/koffe-mockup.webp">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9ebe6;        /* concreto */
+  --ink:#16181b;
+  --muted:#5b6068;
+  --line:#c9ccc5;
+  --accent:#1f46d6;    /* azul cobalto, o mesmo azul do site atual */
+  --gutter:max(20px,calc((100vw - 1040px)/2));
+  --f:'Bricolage Grotesque',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{overflow-x:clip;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gutter);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar nav{display:flex;gap:clamp(14px,3vw,32px)}
+.bar nav a{text-decoration:none;font-weight:500;padding:6px 2px;border-bottom:2px solid transparent}
+.bar nav a:hover{border-color:var(--ink)}
+.lang{display:flex;gap:4px}
+.lang button{font:inherit;font-weight:600;font-size:.9rem;min-width:44px;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* abertura */
+.hero{padding:clamp(48px,9vw,120px) var(--gutter) clamp(40px,6vw,80px)}
+.name{font-size:clamp(2.8rem,9vw,6.5rem);line-height:.95;font-weight:700;letter-spacing:-.025em}
+.name span{display:block;overflow:hidden;padding-bottom:.06em}
+.name i{display:block;font-style:normal;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.name span:nth-child(2) i{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.lede{max-width:34ch;margin-top:clamp(28px,4vw,48px);font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.35;font-weight:400}
+.index{margin-top:clamp(48px,7vw,96px);border-top:2px solid var(--ink);list-style:none;padding:0}
+.index a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s}
+.index a:hover{padding-left:12px}
+.index b{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:700;letter-spacing:-.01em}
+.index span{color:var(--muted);max-width:60ch}
+.index small{font-size:.9rem;color:var(--muted)}
+
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,6vw,96px);padding:clamp(56px,8vw,112px) var(--gutter)}
+.about h2,.contact h2{font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:700;line-height:1.2}
+.about p{max-width:62ch;font-size:1.15rem}
+
+/* capítulos de projeto */
+.case{background:#f6f7f4;border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) var(--gutter)}
+.case:nth-of-type(even){background:var(--bg)}
+.case h2::before{content:'';display:block;width:40px;height:4px;margin-bottom:16px;background:var(--cacc)}
+.case a{color:inherit}
+.case:focus-within{}
+.case-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.case h2{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.case .txt{margin-top:clamp(20px,3vw,36px);max-width:56ch;display:grid;gap:1em}
+.case .btn{display:inline-block;margin-top:clamp(24px,3vw,36px);padding:14px 26px;min-height:48px;background:var(--ink);color:var(--bg);border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s}
+.case .btn:hover{transform:translateY(-2px)}
+.case .note{margin-top:clamp(24px,3vw,36px);color:var(--muted);font-size:.95rem}
+.cover{border-radius:14px;overflow:hidden;background:#000}
+.cover img{width:100%}
+.strip{display:flex;gap:16px;margin:clamp(32px,5vw,56px) calc(var(--gutter)*-1) 0;padding:4px clamp(20px,3vw,40px) 20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:clamp(20px,3vw,40px);scrollbar-color:var(--muted) transparent}
+.strip figure{flex:0 0 min(78vw,520px);scroll-snap-align:start}
+.strip button{display:block;width:100%;padding:0;border:0;background:#0003;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.strip img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.strip.phone figure{flex-basis:min(52vw,230px)}
+.strip.phone img{aspect-ratio:9/19;object-position:top}
+.strip figcaption{margin-top:8px;font-size:.9rem;color:var(--muted)}
+.kana{--cacc:#e5261f}
+.coffee{--cacc:#7a4a36}
+.anime{--cacc:#8dba2c}
+.forest{--cacc:#2f7d3a}
+
+/* contato */
+.contact{padding:clamp(64px,9vw,128px) var(--gutter) 48px}
+.contact ul{list-style:none;padding:0;margin-top:28px}
+.contact a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:600}
+.contact li:last-child a{border-bottom:1px solid var(--line)}
+.contact a:hover{color:var(--accent)}
+.contact a span{color:var(--muted);font-size:1rem;font-weight:400;align-self:center}
+footer{padding:0 var(--gutter) 40px;color:var(--muted);font-size:.9rem}
+
+/* ampliar imagem */
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh;overflow:visible}
+dialog::backdrop{background:#000d}
+dialog img{max-height:88vh;border-radius:8px;margin:auto}
+dialog form{display:flex;justify-content:flex-end;margin-bottom:8px}
+dialog button{font:inherit;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;cursor:pointer;font-weight:600}
+
+@media (max-width:820px){
+  .index a{grid-template-columns:1fr;gap:2px}
+  .index small{display:none}
+  .about,.case-top{grid-template-columns:1fr}
+  .cover{order:-1}
+  .bar nav a:nth-child(n+4){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .name i{animation:none}
+  .index a,.case .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#trabalhos" data-i18n="skip">Pular para os projetos</a>
+
+<header class="bar">
+  <nav aria-label="Principal">
+    <a href="#inicio" data-i18n="nav_home">Início</a>
+    <a href="#sobre" data-i18n="nav_about">Sobre</a>
+    <a href="#trabalhos" data-i18n="nav_work">Projetos</a>
+    <a href="#contato" data-i18n="nav_contact">Contato</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma">
+    <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+    <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <h1 class="name" aria-label="Eduardo Cassol"><span><i>Eduardo</i></span><span><i>Cassol</i></span></h1>
+  <p class="lede" data-i18n="lede">Desenvolvedor Front-end e Designer UX/UI localizado no Brasil. Sou apaixonado por criar designs elegantes, funcionais e intuitivos, sempre com foco em UX.</p>
+  <ul class="index" id="trabalhos">
+    <li><a href="#kanablitz"><b>KanaBlitz</b><span data-i18n="idx_kana">Flashcards para o JLPT com modo cronometrado.</span><small data-i18n="idx_go">Ver projeto</small></a></li>
+    <li><a href="#koffe"><b>K-offe</b><span data-i18n="idx_koffe">Marca e interface de um app de cafeteria coreana.</span><small data-i18n="idx_go">Ver projeto</small></a></li>
+    <li><a href="#animepicker"><b>Anime Picker</b><span data-i18n="idx_anime">Descubra o que assistir com sorteio, filtros e rankings.</span><small data-i18n="idx_go">Ver projeto</small></a></li>
+    <li><a href="#forestmon"><b>Forest-Mon</b><span data-i18n="idx_forest">Jogo de cartas multiplayer com tema Pokémon, direto no navegador.</span><small data-i18n="idx_go">Ver projeto</small></a></li>
+  </ul>
+</section>
+
+<section class="about" id="sobre">
+  <h2 data-i18n="about_h">Sobre mim</h2>
+  <p data-i18n="about_p">Sou desenvolvedor front-end com foco em Vue.js. Gosto de interfaces modernas, acessíveis e bem pensadas, e de projetos que transformam uma ideia em algo que as pessoas conseguem usar sem manual. Hoje estou aprofundando performance, usabilidade e boas práticas de design.</p>
+</section>
+
+<!-- KanaBlitz -->
+<section class="case kana" id="kanablitz" aria-labelledby="h-kana">
+  <div class="case-top">
+    <div>
+      <h2 id="h-kana">KanaBlitz</h2>
+      <div class="txt" data-i18n-paras="kana"></div>
+      <a class="btn" href="https://kanablitzoficial.vercel.app/" target="_blank" rel="noopener"><span data-i18n="open">Abrir o projeto</span><span class="sr"> (nova aba)</span></a>
+    </div>
+    <div class="cover"><img src="images/kanablitz/kanablitz1.webp" alt="Tela inicial do KanaBlitz: grade de caracteres katakana em vermelho e cinza, com opções de Blitz, hiragana, katakana e níveis N5 a N1." width="1425" height="731" loading="lazy" decoding="async" data-alt-en="KanaBlitz home screen: a grid of red and grey katakana with Blitz, hiragana, katakana and N5 to N1 level options."></div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Telas do KanaBlitz" data-gallery="kana"></div>
+</section>
+
+<!-- K-offe -->
+<section class="case coffee" id="koffe" aria-labelledby="h-koffe">
+  <div class="case-top">
+    <div>
+      <h2 id="h-koffe">K-offe</h2>
+      <div class="txt" data-i18n-paras="koffe"></div>
+      <p class="note" data-i18n="koffe_note">Estudo de design, sem versão online.</p>
+    </div>
+    <div class="cover"><img src="images/koffe/koffe-mockup.webp" alt="Dois celulares mostrando o cardápio e a página inicial do app K-offe, em tons de café, areia e rosa." width="1500" height="1125" loading="lazy" decoding="async" data-alt-en="Two phones showing the K-offe menu and home screen in coffee, sand and pink tones."></div>
+  </div>
+  <div class="strip phone" tabindex="0" role="region" aria-label="Telas do K-offe" data-gallery="koffe"></div>
+</section>
+
+<!-- Anime Picker -->
+<section class="case anime" id="animepicker" aria-labelledby="h-anime">
+    <div class="case-top">
+    <div>
+      <h2 id="h-anime">Anime Picker</h2>
+      <div class="txt" data-i18n-paras="anime"></div>
+      <a class="btn" href="https://educassol.github.io/anime-picker/" target="_blank" rel="noopener"><span data-i18n="open">Abrir o projeto</span><span class="sr"> (nova aba)</span></a>
+    </div>
+    <div class="cover"><img src="images/animePicker/animePickerHero.webp" alt="Logotipo do Anime Picker: a palavra ANIME em blocos coloridos sobre fundo escuro." width="1440" height="1024" loading="lazy" decoding="async" data-alt-en="Anime Picker logo: the word ANIME in colourful blocks on a dark background."></div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Telas do Anime Picker" data-gallery="anime"></div>
+</section>
+
+<!-- Forest-Mon -->
+<section class="case forest" id="forestmon" aria-labelledby="h-forest">
+  <div class="case-top">
+    <div>
+      <h2 id="h-forest">Forest-Mon</h2>
+      <div class="txt" data-i18n-paras="forest"></div>
+      <p class="note" data-i18n="forest_note">Projeto de fã, sem fins lucrativos.</p>
+    </div>
+    <div class="cover"><img src="images/forestmon/forestmon1.webp" alt="Partida de Forest-Mon em andamento: a floresta de cada jogador com árvores e criaturas, a mão de cartas e a clareira no centro." width="1440" height="900" loading="lazy" decoding="async" data-alt-en="A Forest-Mon match in progress: each player's forest of trees and creatures, the hand of cards and the clearing in the middle."></div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Telas do Forest-Mon" data-gallery="forest"></div>
+</section>
+
+<section class="contact" id="contato">
+  <h2 data-i18n="contact_h">Vamos conversar</h2>
+  <ul>
+    <li><a href="https://github.com/cassoldev" target="_blank" rel="noopener">GitHub <span>github.com/cassoldev</span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer>© <span id="y"></span> Eduardo Cassol</footer>
+
+<dialog id="zoom" aria-label="Imagem ampliada">
+  <form method="dialog"><button data-i18n="close">Fechar</button></form>
+  <img alt="" id="zoomImg">
+</dialog>
+
+<script>
+const A='images/';
+const gal={
+  kana:[2,3,4,5,6,7].map(n=>[A+`kanablitz/kanablitz${n}.webp`,`KanaBlitz, tela ${n-1}`,`KanaBlitz, screen ${n-1}`]),
+  koffe:['Landing','Menu','Product-View','Product-View-Options','Shopping-Cart','Checkout','Order-Confirmation','My-Account'].map((f,i)=>[A+`koffe/${f}.webp`,`K-offe, tela ${i+1}`,`K-offe, screen ${i+1}`]),
+  forest:[['forestmon1','Partida em andamento, com a floresta, a mão e a clareira','Match in progress, with the forest, hand and clearing'],['forestmon2','Turno de um bot, com as florestas dos outros jogadores à vista','A bot’s turn, with the other players’ forests in view'],['forestmon5','Início da partida, com as primeiras árvores jogadas','Early game, with the first trees played'],['forestmon3','Sala de espera com bots, código da sala e link de convite','Waiting room with bots, room code and invite link'],['forestmon4','Lobby: criar sala, entrar com código ou retomar uma partida','Lobby: create a room, join with a code or resume a match']].map(([f,pt,en])=>[A+`forestmon/${f}.webp`,pt,en]),
+  anime:[1,2,3,4,5].map(n=>[A+`animePicker/animePicker${n}.webp`,`Anime Picker, tela ${n}`,`Anime Picker, screen ${n}`])
+};
+const T={
+pt:{skip:'Pular para os projetos',nav_home:'Início',nav_about:'Sobre',nav_work:'Projetos',nav_contact:'Contato',
+ lede:'Desenvolvedor Front-end e Designer UX/UI localizado no Brasil. Sou apaixonado por criar designs elegantes, funcionais e intuitivos, sempre com foco em UX.',
+ idx_kana:'Flashcards para o JLPT com modo cronometrado.',idx_koffe:'Marca e interface de um app de cafeteria coreana.',idx_anime:'Descubra o que assistir com sorteio, filtros e rankings.',idx_go:'Ver projeto',idx_forest:'Jogo de cartas multiplayer com tema Pokémon, direto no navegador.',forest_note:'Projeto de fã, sem fins lucrativos.',
+ about_h:'Sobre mim',about_p:'Sou desenvolvedor front-end com foco em Vue.js. Gosto de interfaces modernas, acessíveis e bem pensadas, e de projetos que transformam uma ideia em algo que as pessoas conseguem usar sem manual. Hoje estou aprofundando performance, usabilidade e boas práticas de design.',
+ open:'Abrir o projeto',koffe_note:'Estudo de design, sem versão online.',contact_h:'Vamos conversar',cv:'Baixar currículo (PDF)',close:'Fechar',
+ kana:['A ideia nasceu do método de estudo de Sebastian Leitner, baseado em flashcards e conhecido por funcionar na memorização de longo prazo.','O conteúdo segue os requisitos oficiais do JLPT (Japanese Language Proficiency Test), com os flashcards organizados por nível da prova.','No Modo Blitz, você tem 1 minuto para responder o máximo de cartões e, no fim, vê um resumo dos erros. Também dá para navegar por todo o conteúdo de cada nível, sem pressa.'],
+ koffe:['K-offe é um estudo de marca e identidade visual para um app de cafeteria, inspirado na estética minimalista e aconchegante das cafeterias coreanas.','O projeto vai da construção da marca ao design da interface e dos fluxos do app, com foco em usabilidade, experiência do usuário e consistência visual.'],
+ forest:['Forest-Mon é uma versão com tema Pokémon do jogo de cartas Forest Shuffle, feita para jogar no navegador com os amigos.','Também fiz o redesign das cartas, levando o jogo original para o tema Pokémon.','Cada jogador monta a própria floresta com árvores e criaturas. As salas aceitam de 2 a 5 jogadores (e um modo experimental de até 10), com bots para completar as vagas, senha opcional e link de convite. O catálogo tem 161 cartas, e a mão dos outros jogadores fica oculta.','A partida roda em tempo real: o servidor em Node, com boardgame.io, valida as jogadas e a pontuação, e a interface é feita em React.'],
+ anime:['Quis juntar um hobby com algo útil.','Com um catálogo enorme de títulos, escolher o que assistir vira um problema. O app sorteia animes e deixa você filtrar por gênero, encontrar títulos parecidos com um que você gosta e ver o ranking das maiores notas.','Os dados vêm da Jikan API, que dá acesso ao catálogo público do MyAnimeList.']},
+en:{skip:'Skip to projects',nav_home:'Home',nav_about:'About',nav_work:'Projects',nav_contact:'Contact',
+ lede:'Front end developer and UX/UI Designer based in Brazil. I am passionate about creating elegant, functional, and intuitive designs, always focused on UX.',
+ idx_kana:'JLPT flashcards with a timed mode.',idx_koffe:'Brand and interface for a Korean-style coffee shop app.',idx_anime:'Find what to watch with random picks, filters and rankings.',idx_go:'View project',idx_forest:'Multiplayer Pokémon-themed card game that runs in the browser.',forest_note:'Fan project, non-profit.',
+ about_h:'About me',about_p:'I am a front-end developer focused on Vue.js. I like modern, accessible, well-considered interfaces, and projects that turn an idea into something people can use without a manual. Right now I am going deeper into performance, usability and design practice.',
+ open:'Open the project',koffe_note:'Design study, not live online.',contact_h:"Let's talk",cv:'Download résumé (PDF)',close:'Close',
+ kana:['The idea came from Sebastian Leitner’s flashcard study method, known for working well for long-term memory.','Content follows the official JLPT (Japanese Language Proficiency Test) requirements, with flashcards organised by exam level.','In Blitz Mode you have 1 minute to answer as many cards as you can, then you get a recap of your mistakes. You can also browse every level’s content at your own pace.'],
+ koffe:['K-offe is a branding and visual identity study for a coffee shop app, inspired by the minimalist, cosy look of Korean cafés.','It covers everything from building the brand to interface design and app flows, focused on usability, user experience and visual consistency.'],
+ forest:['Forest-Mon is a Pokémon-themed version of the card game Forest Shuffle, made to play in the browser with friends.','I also redesigned the cards, taking the original game to a Pokémon theme.','Each player builds a forest of trees and creatures. Rooms take 2 to 5 players (plus an experimental mode up to 10), with bots to fill empty seats, an optional password and an invite link. The catalogue has 161 cards, and other players’ hands stay hidden.','Matches run in real time: a Node server using boardgame.io validates moves and scoring, and the interface is built in React.'],
+ anime:['I wanted to combine a hobby with something useful.','With a huge catalogue, choosing what to watch is a chore. The app suggests anime at random, lets you filter by genre, find titles similar to one you like, and see the top-rated ranking.','Data comes from the Jikan API, which exposes the public MyAnimeList catalogue.']}
+};
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+function render(l){
+  const t=T[l];
+  document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  $('[data-i18n]').forEach(e=>e.textContent=t[e.dataset.i18n]);
+  $('[data-i18n-paras]').forEach(e=>{e.replaceChildren(...t[e.dataset.i18nParas].map(x=>Object.assign(document.createElement('p'),{textContent:x})))});
+  $('.sr').forEach(e=>e.textContent=l==='pt'?' (nova aba)':' (new tab)');
+  $('.cover img').forEach(i=>{i.dataset.altPt??=i.alt;i.alt=l==='pt'?i.dataset.altPt:i.dataset.altEn});
+  $('[data-gallery]').forEach(s=>{
+    s.replaceChildren(...gal[s.dataset.gallery].map(([src,pt,en])=>{
+      const f=document.createElement('figure'),b=document.createElement('button'),i=new Image();
+      b.type='button';b.setAttribute('aria-label',(l==='pt'?'Ampliar: ':'Enlarge: ')+(l==='pt'?pt:en));
+      i.src=src;i.alt=l==='pt'?pt:en;i.loading='lazy';i.decoding='async';
+      b.append(i);f.append(b);return f}));
+    s.setAttribute('aria-label',(l==='pt'?'Telas de ':'Screens of ')+s.closest('section').querySelector('h2').textContent);
+  });
+  $('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+$('.lang button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+const z=document.getElementById('zoom'),zi=document.getElementById('zoomImg');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.strip button');
+  if(b){const i=b.querySelector('img');zi.src=i.src;zi.alt=i.alt;z.showModal()}
+  else if(e.target===z)z.close();
+});
+document.getElementById('y').textContent=new Date().getFullYear();
+let l='pt';try{l=localStorage.getItem('lang')||(navigator.language.startsWith('en')?'en':'pt')}catch(e){}
+render(l);
+</script>
+</body>
+</html>
