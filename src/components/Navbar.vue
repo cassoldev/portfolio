@@ -33,12 +33,12 @@ function scrollToSection(id) {
         <div class="language-switcher">
             <button class="lang-btn" :class="{ active: selectedLanguage === 'pt-br' }"
                 @click="selectedLanguage = 'pt-br'" aria-label="Português">
-                <img src="/flags/br.svg" alt="Português" />
+                <img src="flags/br.svg" alt="Português" />
             </button>
 
             <button class="lang-btn" :class="{ active: selectedLanguage === 'en' }" @click="selectedLanguage = 'en'"
                 aria-label="English">
-                <img src="/flags/us.svg" alt="English" />
+                <img src="flags/us.svg" alt="English" />
             </button>
         </div>
     </div>
