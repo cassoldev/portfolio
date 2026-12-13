@@ -16,6 +16,7 @@ function scrollToSection(id) {
         el.scrollIntoView({ behavior: 'smooth' })
     }
 }
+const base = import.meta.env.BASE_URL
 </script>
 <template>
     <div class="navigation">
@@ -33,12 +34,12 @@ function scrollToSection(id) {
         <div class="language-switcher">
             <button class="lang-btn" :class="{ active: selectedLanguage === 'pt-br' }"
                 @click="selectedLanguage = 'pt-br'" aria-label="Português">
-                <img src="flags/br.svg" alt="Português" />
+                <img :src="`${base}flags/br.svg`" alt="Português" />
             </button>
 
             <button class="lang-btn" :class="{ active: selectedLanguage === 'en' }" @click="selectedLanguage = 'en'"
                 aria-label="English">
-                <img src="flags/us.svg" alt="English" />
+                <img :src="`${base}flags/us.svg`" alt="English" />
             </button>
         </div>
     </div>
