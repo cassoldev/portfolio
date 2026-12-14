@@ -86,6 +86,7 @@ img{display:block;max-width:100%;height:auto}
 .coffee{--cacc:#7a4a36}
 .anime{--cacc:#8dba2c}
 .forest{--cacc:#2f7d3a}
+.freak{--cacc:#c26a2e}
 
 /* contato */
 .contact{padding:clamp(64px,9vw,128px) var(--gutter) 48px}
@@ -142,6 +143,7 @@ dialog button{font:inherit;min-height:44px;padding:0 18px;border-radius:999px;bo
     <li><a href="#koffe"><b>K-offe</b><span data-i18n="idx_koffe">Marca e interface de um app de cafeteria coreana.</span><small data-i18n="idx_go">Ver projeto</small></a></li>
     <li><a href="#animepicker"><b>Anime Picker</b><span data-i18n="idx_anime">Descubra o que assistir com sorteio, filtros e rankings.</span><small data-i18n="idx_go">Ver projeto</small></a></li>
     <li><a href="#forestmon"><b>Forest-Mon</b><span data-i18n="idx_forest">Jogo de cartas multiplayer com tema Pokémon, direto no navegador.</span><small data-i18n="idx_go">Ver projeto</small></a></li>
+    <li><a href="#freakforge"><b>FreakForge</b><span data-i18n="idx_freak">Jogo multiplayer de montar monstros e vê-los lutar sozinhos.</span><small data-i18n="idx_go">Ver projeto</small></a></li>
   </ul>
 </section>
 
@@ -203,6 +205,19 @@ dialog button{font:inherit;min-height:44px;padding:0 18px;border-radius:999px;bo
   <div class="strip" tabindex="0" role="region" aria-label="Telas do Forest-Mon" data-gallery="forest"></div>
 </section>
 
+<!-- FreakForge -->
+<section class="case freak" id="freakforge" aria-labelledby="h-freak">
+  <div class="case-top">
+    <div>
+      <h2 id="h-freak">FreakForge</h2>
+      <div class="txt" data-i18n-paras="freak"></div>
+      <a class="btn" href="https://cassoldev.github.io/Freak-Forge/" target="_blank" rel="noopener"><span data-i18n="open">Abrir o projeto</span><span class="sr"> (nova aba)</span></a>
+    </div>
+    <div class="cover"><img src="images/freakforge/freakforge1.webp" alt="Loja do FreakForge: partes de monstro à esquerda, o corpo do monstro no centro com partes encaixadas e os atributos à direita." width="1424" height="805" loading="lazy" decoding="async" data-alt-en="FreakForge shop: monster parts on the left, the monster’s body in the middle with parts fitted in, and its stats on the right."></div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Telas do FreakForge" data-gallery="freak"></div>
+</section>
+
 <section class="contact" id="contato">
   <h2 data-i18n="contact_h">Vamos conversar</h2>
   <ul>
@@ -224,26 +239,29 @@ const gal={
   kana:[2,3,4,5,6,7].map(n=>[A+`kanablitz/kanablitz${n}.webp`,`KanaBlitz, tela ${n-1}`,`KanaBlitz, screen ${n-1}`]),
   koffe:['Landing','Menu','Product-View','Product-View-Options','Shopping-Cart','Checkout','Order-Confirmation','My-Account'].map((f,i)=>[A+`koffe/${f}.webp`,`K-offe, tela ${i+1}`,`K-offe, screen ${i+1}`]),
   forest:[['forestmon1','Partida em andamento, com a floresta, a mão e a clareira','Match in progress, with the forest, hand and clearing'],['forestmon2','Turno de um bot, com as florestas dos outros jogadores à vista','A bot’s turn, with the other players’ forests in view'],['forestmon5','Início da partida, com as primeiras árvores jogadas','Early game, with the first trees played'],['forestmon3','Sala de espera com bots, código da sala e link de convite','Waiting room with bots, room code and invite link'],['forestmon4','Lobby: criar sala, entrar com código ou retomar uma partida','Lobby: create a room, join with a code or resume a match']].map(([f,pt,en])=>[A+`forestmon/${f}.webp`,pt,en]),
+  freak:[['freakforge1','Loja e montagem do monstro na primeira rodada','Shop and monster assembly in round 1'],['freakforge2','Batalha automática contra um monstro selvagem','Automatic battle against a wild monster'],['freakforge3','Catálogo com as 121 partes e seus efeitos','Catalogue of the 121 parts and their effects'],['freakforge4','Tela inicial com criação de sala e tutorial','Home screen with room creation and tutorial']].map(([f,pt,en])=>[A+`freakforge/${f}.webp`,pt,en]),
   anime:[1,2,3,4,5].map(n=>[A+`animePicker/animePicker${n}.webp`,`Anime Picker, tela ${n}`,`Anime Picker, screen ${n}`])
 };
 const T={
 pt:{skip:'Pular para os projetos',nav_home:'Início',nav_about:'Sobre',nav_work:'Projetos',nav_contact:'Contato',
  lede:'Desenvolvedor Front-end e Designer UX/UI localizado no Brasil. Sou apaixonado por criar designs elegantes, funcionais e intuitivos, sempre com foco em UX.',
- idx_kana:'Flashcards para o JLPT com modo cronometrado.',idx_koffe:'Marca e interface de um app de cafeteria coreana.',idx_anime:'Descubra o que assistir com sorteio, filtros e rankings.',idx_go:'Ver projeto',idx_forest:'Jogo de cartas multiplayer com tema Pokémon, direto no navegador.',forest_note:'Projeto de fã, sem fins lucrativos.',
+ idx_kana:'Flashcards para o JLPT com modo cronometrado.',idx_koffe:'Marca e interface de um app de cafeteria coreana.',idx_anime:'Descubra o que assistir com sorteio, filtros e rankings.',idx_go:'Ver projeto',idx_forest:'Jogo de cartas multiplayer com tema Pokémon, direto no navegador.',forest_note:'Projeto de fã, sem fins lucrativos.',idx_freak:'Jogo multiplayer de montar monstros e vê-los lutar sozinhos.',
  about_h:'Sobre mim',about_p:'Sou desenvolvedor front-end com foco em Vue.js. Gosto de interfaces modernas, acessíveis e bem pensadas, e de projetos que transformam uma ideia em algo que as pessoas conseguem usar sem manual. Hoje estou aprofundando performance, usabilidade e boas práticas de design.',
  open:'Abrir o projeto',koffe_note:'Estudo de design, sem versão online.',contact_h:'Vamos conversar',cv:'Baixar currículo (PDF)',close:'Fechar',
  kana:['A ideia nasceu do método de estudo de Sebastian Leitner, baseado em flashcards e conhecido por funcionar na memorização de longo prazo.','O conteúdo segue os requisitos oficiais do JLPT (Japanese Language Proficiency Test), com os flashcards organizados por nível da prova.','No Modo Blitz, você tem 1 minuto para responder o máximo de cartões e, no fim, vê um resumo dos erros. Também dá para navegar por todo o conteúdo de cada nível, sem pressa.'],
  koffe:['K-offe é um estudo de marca e identidade visual para um app de cafeteria, inspirado na estética minimalista e aconchegante das cafeterias coreanas.','O projeto vai da construção da marca ao design da interface e dos fluxos do app, com foco em usabilidade, experiência do usuário e consistência visual.'],
  forest:['Forest-Mon é uma versão com tema Pokémon do jogo de cartas Forest Shuffle, feita para jogar no navegador com os amigos.','Também fiz o redesign das cartas, levando o jogo original para o tema Pokémon.','Cada jogador monta a própria floresta com árvores e criaturas. As salas aceitam de 2 a 5 jogadores (e um modo experimental de até 10), com bots para completar as vagas, senha opcional e link de convite. O catálogo tem 161 cartas, e a mão dos outros jogadores fica oculta.','A partida roda em tempo real: o servidor em Node, com boardgame.io, valida as jogadas e a pontuação, e a interface é feita em React.'],
+ freak:['FreakForge é um jogo web multiplayer de montar monstros: você compra partes na loja, encaixa no corpo e assiste ao bicho lutar sozinho contra os outros jogadores.','Cada parte tem um formato próprio, e o encaixe importa: partes vizinhas trocam bônus, conjuntos da mesma família liberam efeitos e duas partes podem ser costuradas em uma mais forte. São 121 partes, 12 rodadas e até 8 jogadores por partida.','Não há servidor próprio: os navegadores se conectam direto com PeerJS (WebRTC), e o de quem cria a sala roda as regras. É JavaScript puro, sem build, com os sons gerados no próprio navegador.'],
  anime:['Quis juntar um hobby com algo útil.','Com um catálogo enorme de títulos, escolher o que assistir vira um problema. O app sorteia animes e deixa você filtrar por gênero, encontrar títulos parecidos com um que você gosta e ver o ranking das maiores notas.','Os dados vêm da Jikan API, que dá acesso ao catálogo público do MyAnimeList.']},
 en:{skip:'Skip to projects',nav_home:'Home',nav_about:'About',nav_work:'Projects',nav_contact:'Contact',
  lede:'Front end developer and UX/UI Designer based in Brazil. I am passionate about creating elegant, functional, and intuitive designs, always focused on UX.',
- idx_kana:'JLPT flashcards with a timed mode.',idx_koffe:'Brand and interface for a Korean-style coffee shop app.',idx_anime:'Find what to watch with random picks, filters and rankings.',idx_go:'View project',idx_forest:'Multiplayer Pokémon-themed card game that runs in the browser.',forest_note:'Fan project, non-profit.',
+ idx_kana:'JLPT flashcards with a timed mode.',idx_koffe:'Brand and interface for a Korean-style coffee shop app.',idx_anime:'Find what to watch with random picks, filters and rankings.',idx_go:'View project',idx_forest:'Multiplayer Pokémon-themed card game that runs in the browser.',forest_note:'Fan project, non-profit.',idx_freak:'Multiplayer game where you build monsters and watch them fight on their own.',
  about_h:'About me',about_p:'I am a front-end developer focused on Vue.js. I like modern, accessible, well-considered interfaces, and projects that turn an idea into something people can use without a manual. Right now I am going deeper into performance, usability and design practice.',
  open:'Open the project',koffe_note:'Design study, not live online.',contact_h:"Let's talk",cv:'Download résumé (PDF)',close:'Close',
  kana:['The idea came from Sebastian Leitner’s flashcard study method, known for working well for long-term memory.','Content follows the official JLPT (Japanese Language Proficiency Test) requirements, with flashcards organised by exam level.','In Blitz Mode you have 1 minute to answer as many cards as you can, then you get a recap of your mistakes. You can also browse every level’s content at your own pace.'],
  koffe:['K-offe is a branding and visual identity study for a coffee shop app, inspired by the minimalist, cosy look of Korean cafés.','It covers everything from building the brand to interface design and app flows, focused on usability, user experience and visual consistency.'],
  forest:['Forest-Mon is a Pokémon-themed version of the card game Forest Shuffle, made to play in the browser with friends.','I also redesigned the cards, taking the original game to a Pokémon theme.','Each player builds a forest of trees and creatures. Rooms take 2 to 5 players (plus an experimental mode up to 10), with bots to fill empty seats, an optional password and an invite link. The catalogue has 161 cards, and other players’ hands stay hidden.','Matches run in real time: a Node server using boardgame.io validates moves and scoring, and the interface is built in React.'],
+ freak:['FreakForge is a multiplayer web game about building monsters: you buy parts in a shop, fit them onto a body and watch it fight other players on its own.','Each part has its own shape, and placement matters: neighbouring parts trade bonuses, sets from the same family unlock effects, and two parts can be stitched into a stronger one. There are 121 parts, 12 rounds and up to 8 players per match.','There is no server of its own: browsers connect directly through PeerJS (WebRTC), and the room creator’s browser runs the rules. It is plain JavaScript with no build step, with sounds generated in the browser.'],
  anime:['I wanted to combine a hobby with something useful.','With a huge catalogue, choosing what to watch is a chore. The app suggests anime at random, lets you filter by genre, find titles similar to one you like, and see the top-rated ranking.','Data comes from the Jikan API, which exposes the public MyAnimeList catalogue.']}
 };
 const $=(s,r=document)=>[...r.querySelectorAll(s)];
